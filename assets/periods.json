@@ -1,0 +1,30 @@
+{
+  "spring": [
+    { "period": "1", "start": "08:00", "end": "08:45" },
+    { "period": "2", "start": "08:55", "end": "09:40" },
+    { "period": "3", "start": "09:55", "end": "10:40" },
+    { "period": "4", "start": "10:50", "end": "11:35" },
+    { "period": "5", "start": "11:45", "end": "12:30" },
+    { "period": "6", "start": "14:30", "end": "15:15" },
+    { "period": "7", "start": "15:25", "end": "16:10" },
+    { "period": "8", "start": "16:20", "end": "17:05" },
+    { "period": "9", "start": "17:15", "end": "18:00" },
+    { "period": "10", "start": "18:10", "end": "18:55" },
+    { "period": "11", "start": "19:30", "end": "20:15" },
+    { "period": "12", "start": "20:25", "end": "21:10" }
+  ],
+  "autumn": [
+    { "period": "1", "start": "08:00", "end": "08:45" },
+    { "period": "2", "start": "08:55", "end": "09:40" },
+    { "period": "3", "start": "09:55", "end": "10:40" },
+    { "period": "4", "start": "10:50", "end": "11:35" },
+    { "period": "5", "start": "11:45", "end": "12:30" },
+    { "period": "6", "start": "14:00", "end": "14:45" },
+    { "period": "7", "start": "14:55", "end": "15:40" },
+    { "period": "8", "start": "15:50", "end": "16:35" },
+    { "period": "9", "start": "16:45", "end": "17:30" },
+    { "period": "10", "start": "17:40", "end": "18:25" },
+    { "period": "11", "start": "19:00", "end": "19:45" },
+    { "period": "12", "start": "19:55", "end": "20:40" }
+  ]
+}

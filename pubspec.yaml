@@ -1,0 +1,44 @@
+name: yleaf
+description:  '致力于成为最好的扬大全能助手'
+publish_to: 'liu'
+version: 0.2.4
+
+environment:
+  sdk: ^3.8.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  dynamic_color: ^1.8.1
+  dio: ^5.9.0
+  cookie_jar: ^4.0.8
+  dio_cookie_manager: ^3.3.0
+  encrypt: ^5.0.3
+  shared_preferences: ^2.5.4
+  fast_gbk: ^1.0.0
+  flutter_launcher_icons: ^0.14.4
+  html_unescape: ^2.0.0
+  html: ^0.15.6
+  webview_flutter: ^4.13.1
+  custom_pop_up_menu: ^1.2.4
+
+dev_dependencies:
+  launcher_name: ^1.0.2
+
+  flutter_test:
+    sdk: flutter
+  pretty_dio_logger: ^1.4.0
+  
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/periods.json
+
+flutter_launcher_icons:
+  android: "launcher_icon" 
+  ios: true 
+  image_path: "assets/icon.jpg" 
+  min_sdk_android: 21 
+
+launcher_name:
+  default: 'YLeaf'

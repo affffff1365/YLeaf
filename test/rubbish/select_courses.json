@@ -1,0 +1,324 @@
+//方案选课
+//http://ydjwxs.yzu.edu.cn/student/courseSelect/planCourse/courseList
+//表单
+//fajhh=8842&jhxn=2024-2025-1-1&kcsxdm=&kch=&kcm=&kxh=&kclbdm=&kzh=&xqh=&xq=0&jc=0
+//通常情况 不填就是全部,也就是不筛选(除了fajhh,xq和jc)
+//fajhh 方案计划号   比如8848是动物医学,必填,否则没返回值
+//jhxn 计划学年比如2024-2025-1-1,1-1是秋季,2-1是春季
+//kcsxdm  课程属性代码,001必修,002选修,003任修,004辅修
+//kch  课程号,支持模糊,比如可以输入100筛选出有100的课程号
+//kcm  课程名,支持模糊
+//kxh  课序号,严格,必须是03,04之类的
+//xqh   校区号  01瘦西湖校区,02文汇路校区,03江阳路北校区,04淮海路校区,05江阳路南校区,06扬子津西校区08扬子津东校区,10荷花池校区
+//xq  星期  课程的星期安排,在周一有,就为1 范围1到7
+//jc  节次  是课程的结束节次,比如3-4节,筛选用4, 范围1到12
+//返回
+{
+  "kchlist": [ //感觉这个没用
+    "10204005",
+    "14212005",
+    "14212006",
+    "14212008",
+    "17204002",
+    "21031002",
+    "21071004",
+    "21111004",
+    "21213001"
+  ],
+  "rwfalist": [ //查询到的课
+    {
+      "id": "2025-2026-2-18848211021080211111111111111111000000013",
+      "termCode": "2025-2026-2-1",
+      "schemeNum": "8848",
+      "kzh": "8848农学院农学001",
+      "kzm": null,
+      "courseNum": "21102108",
+      "classNum": "02",
+      "weekLyNum": "111111111111111110000000",
+      "weekNum": 1,
+      "courseStartNum": 3,
+      "schemeYear": "2024-2025学年春季学期",
+      "kcsxdm": "001",
+      "kcsxmc": "必修",
+      "kslxdm": "01",
+      "kslxmc": "考试",
+      "kcm": "有机化学Ⅳ",
+      "kkxsjc": "化学学院",
+      "xf": 3.0,
+      "bkskrl": 125,
+      "bkskyl": 5,
+      "xkmsdm": "01",
+      "xkmssm": "直选式",
+      "xkkzdm": "01",
+      "xkkzsm": "可选可退",
+      "xkxzsm": ";",
+      "kkxqh": "02",
+      "kkxqm": "文汇路校区",
+      "sfxzxslx": null,
+      "sfxzxsnj": null,
+      "sfxzxsxs": null,
+      "sfxzxxkc": null,
+      "sfxzxdlx": null,
+      "sfxzskyz": null,
+      "cxjc": "3",
+      "xqm": "文汇路校区",
+      "jxlm": "02023",
+      "jasm": "0517",
+      "zcsm": "1-17周",
+      "skjs": "刘佳铭* ",
+      "xkkzh": null,
+      "jhxndm": "2024-2025",
+      "xqlxdm": "1",
+      "xqdm": "2",
+      "jhxnxqdm": "2024-2025-2-1",
+      "xkbz": null,
+      "kclbdm": "2",
+      "kclbmc": "学科基础课",
+      "cxxkpdctf": "0",
+      "yxxszxf": null,
+      "zcxkpdctf": "1",
+      "skyzmc": null,
+      "zkxh": null,
+      "zkch": null,
+      "yxkxqxk": "1",
+      "kclbdm2": null,
+      "kclbmc2": null,
+      "kkxsh": "10",
+      "xmcjhc": "0",
+      "skzws": null,
+      "spztm": null,
+      "kcsjddlist": null
+    },
+    {
+      "id": "2025-2026-2-18848211021080311111111111111111000000013",
+      "termCode": "2025-2026-2-1",
+      "schemeNum": "8848",
+      "kzh": "8848农学院农学001",
+      "kzm": null,
+      "courseNum": "21102108",
+      "classNum": "03",
+      "weekLyNum": "111111111111111110000000",
+      "weekNum": 1,
+      "courseStartNum": 3,
+      "schemeYear": "2024-2025学年春季学期",
+      "kcsxdm": "001",
+      "kcsxmc": "必修",
+      "kslxdm": "01",
+      "kslxmc": "考试",
+      "kcm": "有机化学Ⅳ",
+      "kkxsjc": "化学学院",
+      "xf": 3.0,
+      "bkskrl": 148,
+      "bkskyl": -2,
+      "xkmsdm": "01",
+      "xkmssm": "直选式",
+      "xkkzdm": "01",
+      "xkkzsm": "可选可退",
+      "xkxzsm": ";",
+      "kkxqh": "10",
+      "kkxqm": "荷花池校区",
+      "sfxzxslx": null,
+      "sfxzxsnj": null,
+      "sfxzxsxs": null,
+      "sfxzxxkc": null,
+      "sfxzxdlx": null,
+      "sfxzskyz": null,
+      "cxjc": "3",
+      "xqm": "荷花池校区",
+      "jxlm": "10005",
+      "jasm": "W134",
+      "zcsm": "1-17周",
+      "skjs": "郭建东* ",
+      "xkkzh": null,
+      "jhxndm": "2024-2025",
+      "xqlxdm": "1",
+      "xqdm": "2",
+      "jhxnxqdm": "2024-2025-2-1",
+      "xkbz": null,
+      "kclbdm": "2",
+      "kclbmc": "学科基础课",
+      "cxxkpdctf": "0",
+      "yxxszxf": null,
+      "zcxkpdctf": "1",
+      "skyzmc": null,
+      "zkxh": null,
+      "zkch": null,
+      "yxkxqxk": "1",
+      "kclbdm2": null,
+      "kclbmc2": null,
+      "kkxsh": "10",
+      "xmcjhc": "0",
+      "skzws": null,
+      "spztm": null,
+      "kcsjddlist": null
+    },
+    {
+      "id": "2025-2026-2-18848211021080811111111111111111000000013",
+      "termCode": "2025-2026-2-1",
+      "schemeNum": "8848",
+      "kzh": "8848农学院农学001",
+      "kzm": null,
+      "courseNum": "21102108",
+      "classNum": "08",
+      "weekLyNum": "111111111111111110000000",
+      "weekNum": 1,
+      "courseStartNum": 3,
+      "schemeYear": "2024-2025学年春季学期",
+      "kcsxdm": "001",
+      "kcsxmc": "必修",
+      "kslxdm": "01",
+      "kslxmc": "考试",
+      "kcm": "有机化学Ⅳ",
+      "kkxsjc": "化学学院",
+      "xf": 3.0,
+      "bkskrl": 148,
+      "bkskyl": -2,
+      "xkmsdm": "01",
+      "xkmssm": "直选式",
+      "xkkzdm": "01",
+      "xkkzsm": "可选可退",
+      "xkxzsm": ";",
+      "kkxqh": "02",
+      "kkxqm": "文汇路校区",
+      "sfxzxslx": null,
+      "sfxzxsnj": null,
+      "sfxzxsxs": null,
+      "sfxzxxkc": null,
+      "sfxzxdlx": null,
+      "sfxzskyz": null,
+      "cxjc": "3",
+      "xqm": "文汇路校区",
+      "jxlm": "02023",
+      "jasm": "0221",
+      "zcsm": "1-17周",
+      "skjs": "俞磊* ",
+      "xkkzh": null,
+      "jhxndm": "2024-2025",
+      "xqlxdm": "1",
+      "xqdm": "2",
+      "jhxnxqdm": "2024-2025-2-1",
+      "xkbz": null,
+      "kclbdm": "2",
+      "kclbmc": "学科基础课",
+      "cxxkpdctf": "0",
+      "yxxszxf": null,
+      "zcxkpdctf": "1",
+      "skyzmc": null,
+      "zkxh": null,
+      "zkch": null,
+      "yxkxqxk": "1",
+      "kclbdm2": null,
+      "kclbmc2": null,
+      "kkxsh": "10",
+      "xmcjhc": "0",
+      "skzws": null,
+      "spztm": null,
+      "kcsjddlist": null
+    },
+    {
+      "id": "2025-2026-2-18848211021081511111111111111111000000013",
+      "termCode": "2025-2026-2-1",
+      "schemeNum": "8848",
+      "kzh": "8848农学院农学001",
+      "kzm": null,
+      "courseNum": "21102108",
+      "classNum": "15",
+      "weekLyNum": "111111111111111110000000",
+      "weekNum": 1,
+      "courseStartNum": 3,
+      "schemeYear": "2024-2025学年春季学期",
+      "kcsxdm": "001",
+      "kcsxmc": "必修",
+      "kslxdm": "01",
+      "kslxmc": "考试",
+      "kcm": "有机化学Ⅳ",
+      "kkxsjc": "化学学院",
+      "xf": 3.0,
+      "bkskrl": 118,
+      "bkskyl": 6,
+      "xkmsdm": "01",
+      "xkmssm": "直选式",
+      "xkkzdm": "01",
+      "xkkzsm": "可选可退",
+      "xkxzsm": ";",
+      "kkxqh": "03",
+      "kkxqm": "江阳路北校区",
+      "sfxzxslx": null,
+      "sfxzxsnj": null,
+      "sfxzxsxs": null,
+      "sfxzxxkc": null,
+      "sfxzxdlx": null,
+      "sfxzskyz": null,
+      "cxjc": "3",
+      "xqm": "江阳路北校区",
+      "jxlm": "03005",
+      "jasm": "102",
+      "zcsm": "1-17周",
+      "skjs": "孙洋洋* ",
+      "xkkzh": null,
+      "jhxndm": "2024-2025",
+      "xqlxdm": "1",
+      "xqdm": "2",
+      "jhxnxqdm": "2024-2025-2-1",
+      "xkbz": null,
+      "kclbdm": "2",
+      "kclbmc": "学科基础课",
+      "cxxkpdctf": "0",
+      "yxxszxf": null,
+      "zcxkpdctf": "1",
+      "skyzmc": null,
+      "zkxh": null,
+      "zkch": null,
+      "yxkxqxk": "1",
+      "kclbdm2": null,
+      "kclbmc2": null,
+      "kkxsh": "10",
+      "xmcjhc": "0",
+      "skzws": null,
+      "spztm": null,
+      "kcsjddlist": null
+    }
+  ],
+  "kylMap": {
+    "2025-2026-2-1_21102108_02": "5", //课余量,但是不知道为啥有负数
+    "2025-2026-2-1_21102108_03": "-2",
+    "2025-2026-2-1_21102108_08": "-2",
+    "2025-2026-2-1_21102108_15": "6"
+  },
+  "yxkclist": "[{\"attendClassTeacher\":\"戴国俊* 张涛 张跟喜 \",\"courseCategoryCode\":\"3\",\"courseCategoryName\":\"专业选修课\",\"courseName\":\"生物统计附试验设计\",\"coursePropertiesCode\":\"002\",\"coursePropertiesName\":\"选修\",\"courseSelectionTime\":\"20260106123457\",\"cxfsdm\":\"0\",\"dgFlag\":\"\",\"englishCourseName\":\"Biostatistics Added Experimental Designs\",\"examTypeCode\":\"01\",\"examTypeName\":\"考试\",\"flag\":\"\",\"fsktms\":\"\",\"id\":{\"coureNumber\":\"10204005\",\"coureSequenceNumber\":\"01\",\"executiveEducationPlanNumber\":\"2025-2026-2-1\",\"studentNumber\":\"242002219\"},\"programPlanName\":\"动物医学\",\"programPlanNumber\":\"8842\",\"restrictedCondition\":\"\",\"rlFlag\":\"\",\"selectCourseStatusCode\":\"001\",\"selectCourseStatusName\":\"选中\",\"sfczfskt\":\"\",\"studyModeCode\":\"01\",\"studyModeName\":\"正常\",\"timeAndPlaceList\":[{\"campusName\":\"文汇路校区\",\"classDay\":2,\"classSessions\":6,\"classWeek\":\"111111111000000000000000\",\"classroomName\":\"0616\",\"continuingSession\":2,\"coureName\":\"\",\"coureNumber\":\"10204005\",\"coureSequenceNumber\":\"01\",\"coursePropertiesName\":\"选修\",\"courseTeacher\":\"\",\"executiveEducationPlanNumber\":\"2025-2026-2-1\",\"id\":\"2025-2026-2-1102040050124200221911111111100000000000000026\",\"kcm\":\"\",\"sksj\":\"\",\"studentNumber\":\"242002219\",\"teachingBuildingName\":\"02023\",\"time\":\"\",\"weekDescription\":\"1-9周\",\"xf\":\"\"},{\"campusName\":\"文汇路校区\",\"classDay\":3,\"classSessions\":11,\"classWeek\":\"111111111000000000000000\",\"classroomName\":\"0319\",\"continuingSession\":2,\"coureName\":\"\",\"coureNumber\":\"10204005\",\"coureSequenceNumber\":\"01\",\"coursePropertiesName\":\"选修\",\"courseTeacher\":\"\",\"executiveEducationPlanNumber\":\"2025-2026-2-1\",\"id\":\"2025-2026-2-11020400501242002219111111111000000000000000311\",\"kcm\":\"\",\"sksj\":\"\",\"studentNumber\":\"242002219\",\"teachingBuildingName\":\"02023\",\"time\":\"\",\"weekDescription\":\"1-9周\",\"xf\":\"\"},{\"campusName\":\"文汇路校区\",\"classDay\":5,\"classSessions\":9,\"classWeek\":\"111111111000000000000000\",\"classroomName\":\"0319\",\"continuingSession\":2,\"coureName\":\"\",\"coureNumber\":\"10204005\",\"coureSequenceNumber\":\"01\",\"coursePropertiesName\":\"选修\",\"courseTeacher\":\"\",\"executiveEducationPlanNumber\":\"2025-2026-2-1\",\"id\":\"2025-2026-2-1102040050124200221911111111100000000000000059\",\"kcm\":\"\",\"sksj\":\"\",\"studentNumber\":\"242002219\",\"teachingBuildingName\":\"02023\",\"time\":\"\",\"weekDescription\":\"1-9周\",\"xf\":\"\"}],\"unit\":3,\"xkkzh\":\"\",\"xkkzm\":\"\",\"xkzy\":\"\",\"xtbz\":\"\",\"ywdgFlag\":\"\",\"zkch\":\"\",\"zkxh\":\"\"},{\"attendClassTeacher\":\"秦爱建* 叶建强 万志敏 李拓凡 谢泉 \",\"courseCategoryCode\":\"2\",\"courseCategoryName\":\"学科基础课\",\"courseName\":\"兽医免疫学\",\"coursePropertiesCode\":\"001\",\"coursePropertiesName\":\"必修\",\"courseSelectionTime\":\"20251229084254\",\"cxfsdm\":\"\",\"dgFlag\":\"\",\"englishCourseName\":\"Veterinary Immunology\",\"examTypeCode\":\"01\",\"examTypeName\":\"考试\",\"flag\":\"\",\"fsktms\":\"\",\"id\":{\"coureNumber\":\"14212005\",\"coureSequenceNumber\":\"02\",\"executiveEducationPlanNumber\":\"2025-2026-2-1\",\"studentNumber\":\"242002219\"},\"programPlanName\":\"动物医学\",\"programPlanNumber\":\"8842\",\"restrictedCondition\":\"允许修读类型 主修 \\n\",\"rlFlag\":\"\",\"selectCourseStatusCode\":\"016\",\"selectCourseStatusName\":\"置入\",\"sfczfskt\":\"\",\"studyModeCode\":\"01\",\"studyModeName\":\"正常\",\"timeAndPlaceList\":[{\"campusName\":\"文汇路校区\",\"classDay\":3,\"classSessions\":3,\"classWeek\":\"111111111111111110000000\",\"classroomName\":\"0214\",\"continuingSession\":3,\"coureName\":\"\",\"coureNumber\":\"14212005\",\"coureSequenceNumber\":\"02\",\"coursePropertiesName\":\"必修\",\"courseTeacher\":\"\",\"executiveEducationPlanNumber\":\"2025-2026-2-1\",\"id\":\"2025-2026-2-1142120050224200221911111111111111111000000033\",\"kcm\":\"\",\"sksj\":\"\",\"studentNumber\":\"242002219\",\"teachingBuildingName\":\"02023\",\"time\":\"\",\"weekDescription\":\"1-17周\",\"xf\":\"\"}],\"unit\":3,\"xkkzh\":\"\",\"xkkzm\":\"\",\"xkzy\":\"\",\"xtbz\":\"\",\"ywdgFlag\":\"\",\"zkch\":\"\",\"zkxh\":\"\"},{\"attendClassTeacher\":\"高巍* \",\"courseCategoryCode\":\"2\",\"courseCategoryName\":\"学科基础课\",\"courseName\":\"动物病理解剖学\",\"coursePropertiesCode\":\"001\",\"coursePropertiesName\":\"必修\",\"courseSelectionTime\":\"20251229084254\",\"cxfsdm\":\"\",\"dgFlag\":\"\",\"englishCourseName\":\"Anatomopathology of Animals\",\"examTypeCode\":\"01\",\"examTypeName\":\"考试\",\"flag\":\"\",\"fsktms\":\"\",\"id\":{\"coureNumber\":\"14212006\",\"coureSequenceNumber\":\"02\",\"executiveEducationPlanNumber\":\"2025-2026-2-1\",\"studentNumber\":\"242002219\"},\"programPlanName\":\"动物医学\",\"programPlanNumber\":\"8842\",\"restrictedCondition\":\"允许修读类型 主修 \\r\\n\",\"rlFlag\":\"\",\"selectCourseStatusCode\":\"016\",\"selectCourseStatusName\":\"置入\",\"sfczfskt\":\"\",\"studyModeCode\":\"01\",\"studyModeName\":\"正常\",\"timeAndPlaceList\":[{\"campusName\":\"文汇路校区\",\"classDay\":2,\"classSessions\":1,\"classWeek\":\"111111111111111110000000\",\"classroomName\":\"0614\",\"continuingSession\":2,\"coureName\":\"\",\"coureNumber\":\"14212006\",\"coureSequenceNumber\":\"02\",\"coursePropertiesName\":\"必修\",\"courseTeacher\":\"\",\"executiveEducationPlanNumber\":\"2025-2026-2-1\",\"id\":\"2025-2026-2-1142120060224200221911111111111111111000000021\",\"kcm\":\"\",\"sksj\":\"\",\"studentNumber\":\"242002219\",\"teachingBuildingName\":\"02023\",\"time\":\"\",\"weekDescription\":\"1-17周\",\"xf\":\"\"},{\"campusName\":\"文汇路校区\",\"classDay\":4,\"classSessions\":1,\"classWeek\":\"111111111111111110000000\",\"classroomName\":\"0614\",\"continuingSession\":2,\"coureName\":\"\",\"coureNumber\":\"14212006\",\"coureSequenceNumber\":\"02\",\"coursePropertiesName\":\"必修\",\"courseTeacher\":\"\",\"executiveEducationPlanNumber\":\"2025-2026-2-1\",\"id\":\"2025-2026-2-1142120060224200221911111111111111111000000041\",\"kcm\":\"\",\"sksj\":\"\",\"studentNumber\":\"242002219\",\"teachingBuildingName\":\"02023\",\"time\":\"\",\"weekDescription\":\"1-17周\",\"xf\":\"\"}],\"unit\":4,\"xkkzh\":\"\",\"xkkzm\":\"\",\"xkzy\":\"\",\"xtbz\":\"\",\"ywdgFlag\":\"\",\"zkch\":\"\",\"zkxh\":\"\"},{\"attendClassTeacher\":\"卞建春* 马勇刚 袁燕 \",\"courseCategoryCode\":\"2\",\"courseCategoryName\":\"学科基础课\",\"courseName\":\"兽医临床诊断学\",\"coursePropertiesCode\":\"001\",\"coursePropertiesName\":\"必修\",\"courseSelectionTime\":\"20251229084254\",\"cxfsdm\":\"\",\"dgFlag\":\"\",\"englishCourseName\":\"Veterinary Clinical Diagnosis\",\"examTypeCode\":\"01\",\"examTypeName\":\"考试\",\"flag\":\"\",\"fsktms\":\"\",\"id\":{\"coureNumber\":\"14212008\",\"coureSequenceNumber\":\"03\",\"executiveEducationPlanNumber\":\"2025-2026-2-1\",\"studentNumber\":\"242002219\"},\"programPlanName\":\"动物医学\",\"programPlanNumber\":\"8842\",\"restrictedCondition\":\"允许修读类型 主修 \\r\\n\",\"rlFlag\":\"\",\"selectCourseStatusCode\":\"016\",\"selectCourseStatusName\":\"置入\",\"sfczfskt\":\"\",\"studyModeCode\":\"01\",\"studyModeName\":\"正常\",\"timeAndPlaceList\":[{\"campusName\":\"文汇路校区\",\"classDay\":1,\"classSessions\":6,\"classWeek\":\"111111111111111110000000\",\"classroomName\":\"0308\",\"continuingSession\":3,\"coureName\":\"\",\"coureNumber\":\"14212008\",\"coureSequenceNumber\":\"03\",\"coursePropertiesName\":\"必修\",\"courseTeacher\":\"\",\"executiveEducationPlanNumber\":\"2025-2026-2-1\",\"id\":\"2025-2026-2-1142120080324200221911111111111111111000000016\",\"kcm\":\"\",\"sksj\":\"\",\"studentNumber\":\"242002219\",\"teachingBuildingName\":\"02023\",\"time\":\"\",\"weekDescription\":\"1-17周\",\"xf\":\"\"}],\"unit\":4.5,\"xkkzh\":\"\",\"xkkzm\":\"\",\"xkzy\":\"\",\"xtbz\":\"\",\"ywdgFlag\":\"\",\"zkch\":\"\",\"zkxh\":\"\"},{\"attendClassTeacher\":\"彭大新* 印云聪 杨辉 \",\"courseCategoryCode\":\"6\",\"courseCategoryName\":\"创新创业课程\",\"courseName\":\"专业创新思维训练\",\"coursePropertiesCode\":\"002\",\"coursePropertiesName\":\"选修\",\"courseSelectionTime\":\"20260106123457\",\"cxfsdm\":\"0\",\"dgFlag\":\"\",\"englishCourseName\":\"Professional Innovative Thinking Training\",\"examTypeCode\":\"02\",\"examTypeName\":\"考查\",\"flag\":\"\",\"fsktms\":\"\",\"id\":{\"coureNumber\":\"17204002\",\"coureSequenceNumber\":\"01\",\"executiveEducationPlanNumber\":\"2025-2026-2-1\",\"studentNumber\":\"242002219\"},\"programPlanName\":\"动物医学\",\"programPlanNumber\":\"8842\",\"restrictedCondition\":\"允许修读类型 主修 \\r\\n\",\"rlFlag\":\"\",\"selectCourseStatusCode\":\"001\",\"selectCourseStatusName\":\"选中\",\"sfczfskt\":\"\",\"studyModeCode\":\"01\",\"studyModeName\":\"正常\",\"timeAndPlaceList\":[{\"campusName\":\"文汇路校区\",\"classDay\":4,\"classSessions\":9,\"classWeek\":\"111111111000000000000000\",\"classroomName\":\"0219\",\"continuingSession\":2,\"coureName\":\"\",\"coureNumber\":\"17204002\",\"coureSequenceNumber\":\"01\",\"coursePropertiesName\":\"选修\",\"courseTeacher\":\"\",\"executiveEducationPlanNumber\":\"2025-2026-2-1\",\"id\":\"2025-2026-2-1172040020124200221911111111100000000000000049\",\"kcm\":\"\",\"sksj\":\"\",\"studentNumber\":\"242002219\",\"teachingBuildingName\":\"02023\",\"time\":\"\",\"weekDescription\":\"1-9周\",\"xf\":\"\"}],\"unit\":1,\"xkkzh\":\"\",\"xkkzm\":\"\",\"xkzy\":\"\",\"xtbz\":\"\",\"ywdgFlag\":\"\",\"zkch\":\"\",\"zkxh\":\"\"},{\"attendClassTeacher\":\"薛云* \",\"courseCategoryCode\":\"1\",\"courseCategoryName\":\"通修课\",\"courseName\":\"习近平新时代中国特色社会主义思想概论\",\"coursePropertiesCode\":\"001\",\"coursePropertiesName\":\"必修\",\"courseSelectionTime\":\"20251229084254\",\"cxfsdm\":\"\",\"dgFlag\":\"\",\"englishCourseName\":\"Outline of Xi Jinping Thought on Socialism with Chinese Characteristics for a New Era\",\"examTypeCode\":\"01\",\"examTypeName\":\"考试\",\"flag\":\"\",\"fsktms\":\"\",\"id\":{\"coureNumber\":\"21031002\",\"coureSequenceNumber\":\"21\",\"executiveEducationPlanNumber\":\"2025-2026-2-1\",\"studentNumber\":\"242002219\"},\"programPlanName\":\"动物医学\",\"programPlanNumber\":\"8842\",\"restrictedCondition\":\"\",\"rlFlag\":\"\",\"selectCourseStatusCode\":\"016\",\"selectCourseStatusName\":\"置入\",\"sfczfskt\":\"\",\"studyModeCode\":\"01\",\"studyModeName\":\"正常\",\"timeAndPlaceList\":[{\"campusName\":\"文汇路校区\",\"classDay\":2,\"classSessions\":3,\"classWeek\":\"111111111111111110000000\",\"classroomName\":\"0319\",\"continuingSession\":2,\"coureName\":\"\",\"coureNumber\":\"21031002\",\"coureSequenceNumber\":\"21\",\"coursePropertiesName\":\"必修\",\"courseTeacher\":\"\",\"executiveEducationPlanNumber\":\"2025-2026-2-1\",\"id\":\"2025-2026-2-1210310022124200221911111111111111111000000023\",\"kcm\":\"\",\"sksj\":\"\",\"studentNumber\":\"242002219\",\"teachingBuildingName\":\"02023\",\"time\":\"\",\"weekDescription\":\"1-17周\",\"xf\":\"\"}],\"unit\":3,\"xkkzh\":\"\",\"xkkzm\":\"\",\"xkzy\":\"\",\"xtbz\":\"\",\"ywdgFlag\":\"\",\"zkch\":\"\",\"zkxh\":\"\"},{\"attendClassTeacher\":\"钱玉霞* \",\"courseCategoryCode\":\"1\",\"courseCategoryName\":\"通修课\",\"courseName\":\"大学英语Ⅳ\",\"coursePropertiesCode\":\"001\",\"coursePropertiesName\":\"必修\",\"courseSelectionTime\":\"20251229084254\",\"cxfsdm\":\"\",\"dgFlag\":\"\",\"englishCourseName\":\"College English Ⅳ\",\"examTypeCode\":\"01\",\"examTypeName\":\"考试\",\"flag\":\"\",\"fsktms\":\"\",\"id\":{\"coureNumber\":\"21071004\",\"coureSequenceNumber\":\"124\",\"executiveEducationPlanNumber\":\"2025-2026-2-1\",\"studentNumber\":\"242002219\"},\"programPlanName\":\"动物医学\",\"programPlanNumber\":\"8842\",\"restrictedCondition\":\"\",\"rlFlag\":\"\",\"selectCourseStatusCode\":\"016\",\"selectCourseStatusName\":\"置入\",\"sfczfskt\":\"\",\"studyModeCode\":\"01\",\"studyModeName\":\"正常\",\"timeAndPlaceList\":[{\"campusName\":\"文汇路校区\",\"classDay\":1,\"classSessions\":1,\"classWeek\":\"111111111111111110000000\",\"classroomName\":\"0103\",\"continuingSession\":2,\"coureName\":\"\",\"coureNumber\":\"21071004\",\"coureSequenceNumber\":\"124\",\"coursePropertiesName\":\"必修\",\"courseTeacher\":\"\",\"executiveEducationPlanNumber\":\"2025-2026-2-1\",\"id\":\"2025-2026-2-12107100412424200221911111111111111111000000011\",\"kcm\":\"\",\"sksj\":\"\",\"studentNumber\":\"242002219\",\"teachingBuildingName\":\"02023\",\"time\":\"\",\"weekDescription\":\"1-17周\",\"xf\":\"\"}],\"unit\":3,\"xkkzh\":\"\",\"xkkzm\":\"\",\"xkzy\":\"\",\"xtbz\":\"\",\"ywdgFlag\":\"\",\"zkch\":\"\",\"zkxh\":\"\"},{\"attendClassTeacher\":\"刘海燕* \",\"courseCategoryCode\":\"1\",\"courseCategoryName\":\"通修课\",\"courseName\":\"公共体育4\",\"coursePropertiesCode\":\"001\",\"coursePropertiesName\":\"必修\",\"courseSelectionTime\":\"20251230171432\",\"cxfsdm\":\"\",\"dgFlag\":\"\",\"englishCourseName\":\"Physical Education\",\"examTypeCode\":\"\",\"examTypeName\":\"\",\"flag\":\"\",\"fsktms\":\"\",\"id\":{\"coureNumber\":\"21111004\",\"coureSequenceNumber\":\"45\",\"executiveEducationPlanNumber\":\"2025-2026-2-1\",\"studentNumber\":\"242002219\"},\"programPlanName\":\"动物医学\",\"programPlanNumber\":\"8842\",\"restrictedCondition\":\"\",\"rlFlag\":\"\",\"selectCourseStatusCode\":\"016\",\"selectCourseStatusName\":\"置入\",\"sfczfskt\":\"\",\"studyModeCode\":\"01\",\"studyModeName\":\"正常\",\"timeAndPlaceList\":[{\"campusName\":\"文汇路校区\",\"classDay\":4,\"classSessions\":6,\"classWeek\":\"111111111111111100000000\",\"classroomName\":\"0208002\",\"continuingSession\":2,\"coureName\":\"\",\"coureNumber\":\"21111004\",\"coureSequenceNumber\":\"45\",\"coursePropertiesName\":\"必修\",\"courseTeacher\":\"\",\"executiveEducationPlanNumber\":\"2025-2026-2-1\",\"id\":\"2025-2026-2-1211110044524200221911111111111111110000000046\",\"kcm\":\"\",\"sksj\":\"\",\"studentNumber\":\"242002219\",\"teachingBuildingName\":\"体育馆\",\"time\":\"\",\"weekDescription\":\"1-16周\",\"xf\":\"\"}],\"unit\":1,\"xkkzh\":\"\",\"xkkzm\":\"\",\"xkzy\":\"\",\"xtbz\":\"导入选课结果\",\"ywdgFlag\":\"\",\"zkch\":\"\",\"zkxh\":\"\"},{\"attendClassTeacher\":\"卜仕金* \",\"courseCategoryCode\":\"2\",\"courseCategoryName\":\"学科基础课\",\"courseName\":\"兽医药理学\",\"coursePropertiesCode\":\"001\",\"coursePropertiesName\":\"必修\",\"courseSelectionTime\":\"20251229084254\",\"cxfsdm\":\"\",\"dgFlag\":\"\",\"englishCourseName\":\"Veterinary Pharmacology\",\"examTypeCode\":\"01\",\"examTypeName\":\"考试\",\"flag\":\"\",\"fsktms\":\"\",\"id\":{\"coureNumber\":\"21213001\",\"coureSequenceNumber\":\"02\",\"executiveEducationPlanNumber\":\"2025-2026-2-1\",\"studentNumber\":\"242002219\"},\"programPlanName\":\"动物医学\",\"programPlanNumber\":\"8842\",\"restrictedCondition\":\"允许修读类型 主修 \\r\\n\",\"rlFlag\":\"\",\"selectCourseStatusCode\":\"016\",\"selectCourseStatusName\":\"置入\",\"sfczfskt\":\"\",\"studyModeCode\":\"01\",\"studyModeName\":\"正常\",\"timeAndPlaceList\":[{\"campusName\":\"文汇路校区\",\"classDay\":3,\"classSessions\":1,\"classWeek\":\"010101010101010100000000\",\"classroomName\":\"0514\",\"continuingSession\":2,\"coureName\":\"\",\"coureNumber\":\"21213001\",\"coureSequenceNumber\":\"02\",\"coursePropertiesName\":\"必修\",\"courseTeacher\":\"\",\"executiveEducationPlanNumber\":\"2025-2026-2-1\",\"id\":\"2025-2026-2-1212130010224200221901010101010101010000000031\",\"kcm\":\"\",\"sksj\":\"\",\"studentNumber\":\"242002219\",\"teachingBuildingName\":\"02023\",\"time\":\"\",\"weekDescription\":\"1-16周双周\",\"xf\":\"\"},{\"campusName\":\"文汇路校区\",\"classDay\":5,\"classSessions\":1,\"classWeek\":\"111111111111111110000000\",\"classroomName\":\"0510\",\"continuingSession\":2,\"coureName\":\"\",\"coureNumber\":\"21213001\",\"coureSequenceNumber\":\"02\",\"coursePropertiesName\":\"必修\",\"courseTeacher\":\"\",\"executiveEducationPlanNumber\":\"2025-2026-2-1\",\"id\":\"2025-2026-2-1212130010224200221911111111111111111000000051\",\"kcm\":\"\",\"sksj\":\"\",\"studentNumber\":\"242002219\",\"teachingBuildingName\":\"02023\",\"time\":\"\",\"weekDescription\":\"1-17周\",\"xf\":\"\"}],\"unit\":4.5,\"xkkzh\":\"\",\"xkkzm\":\"\",\"xkzy\":\"\",\"xtbz\":\"\",\"ywdgFlag\":\"\",\"zkch\":\"\",\"zkxh\":\"\"}]"
+}
+//查询当前课已选人数
+//http://ydjwxs.yzu.edu.cn/student/courseSelect/selectCourse/viewXkCount/{计划学年,如2025-2026-2-1}/{课程号,如21102108}/{课序号,如03}
+//get,返回json,但是只有一个数字
+//提交选择的课
+//http://ydjwxs.yzu.edu.cn/student/courseSelect/selectCourse/checkInputCodeAndSubmit
+//表单提交  
+//dealType=2&fajhh=8842&kcIds=21102108_03_2025-2026-2-1&kcms=26377%2C26426%2C21270%2C23398%2C8547%2C95%2C48%2C51%2C&sj=0_0&kclbdm=&kzh=&xqh=&inputCode=undefined&tokenValue=25b52279c6b833e99daf4bec707e6ec7
+//dealType  未知,但是固定是2
+//fajhh   方案计划号
+//kcIds    课程id,通过课程号,课序号,学年组成,如果有多个,用','分割,
+//kcms  课程名字,进行unicode编码的10进制解码结果,但是经过测试,可以不填
+//sj  时间,默认0_0,和星期和课次有关系,但是可以不考虑,因为有bug,可以不填
+//inputCode 未知,直接undefined就行,可以不填
+//tokenValue  token,访问http://ydjwxs.yzu.edu.cn/student/courseSelect/courseSelect/index正则获取网页中的tokenValue字段
+//返回结果,json的
+{
+  "result": "ok", //如果失败,这里不是ok,比如token失效是logout
+  "redisKey": "2420022193:1767691313640",
+  "token": "b8879b7bf138526b716a5663bcf4de4b"
+}
+//http://ydjwxs.yzu.edu.cn/student/courseSelect/delCourse/deleteOne
+//表单提交
+//{
+//   "fajhh": "8842",
+//   "kch": "17259001",//课程号
+//   "kxh": "01",//课序号
+//   "tokenValue": "e1b9f05d8974da256b27bb986b5ccf29"
+// //同理,访问http://ydjwxs.yzu.edu.cn/student/courseSelect/quitCourse/index正则获取网页中的tokenValue字段
+// //但是有点特殊,可以获取选课的课表,但是是html的,不好解析,目前只用来获取token吧
+// }
+//返回纯文本
+//成功返回'删除课程成功！'
+//http://ydjwxs.yzu.edu.cn/student/courseSelect/thisSemesterCurriculum/callback
+//获取选课结果的课表
+//GET 返回的和之前的当前学期课表一致,
